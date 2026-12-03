@@ -97,6 +97,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 #toasts{position:fixed;top:96px;right:12px;left:12px;z-index:60;display:grid;gap:8px;pointer-events:none;max-width:380px;margin-left:auto}
 .toast{background:var(--sf);border:1px solid var(--em);border-radius:12px;padding:10px 14px;font-size:14px}
 .toast.err{border-color:var(--rd)}
+#qbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--sf);border:1px solid var(--em);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(min-width:900px){#qbar{display:none!important}}
 #pr{display:none}
 @media print{
 body>*:not(#pr){display:none!important}
@@ -175,7 +177,7 @@ body>*:not(#pr){display:none!important}
     <div class="dact"><button class="btn bl sm">Añadir</button></div>
    </form>
   </div>
-  <div class="card side">
+  <div class="card side" id="q-side">
    <div class="row"><h3>Resumen de cotización</h3><button class="btn rd sm" onclick="limpiarQ()">Limpiar</button></div>
    <label>Nombre del cliente<input id="q-cli" maxlength="100" autocomplete="name"></label>
    <div class="g2"><label>Placa<input id="q-pl" class="mono" maxlength="10" autocapitalize="characters"></label><label>Teléfono<input id="q-tel" type="tel" maxlength="30" autocomplete="tel"></label></div>
@@ -225,6 +227,7 @@ body>*:not(#pr){display:none!important}
 </section>
 </main>
 
+<div id="qbar" hidden><b id="qbar-t" class="mono"></b><button class="btn sm" onclick="$('q-side').scrollIntoView({behavior:'smooth'})">Ver resumen</button></div>
 <dialog id="dlg"><div id="dlgb"></div></dialog>
 <div id="pr"></div>
 
@@ -268,7 +271,7 @@ function mas(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return 
 function fd(s){var p=String(s||'').slice(0,10).split('-');return p.length==3?p[2]+'/'+p[1]+'/'+p[0]:''}
 function uid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
 function pub(p){return SB_URL+'/storage/v1/object/public/'+BK+'/'+p}
-function wa(m,n){window.open('https://wa.me/'+(n||T.wa)+'?text='+encodeURIComponent(m),'_blank')}
+function wa(m,n){var u='https://wa.me/'+(n||T.wa)+'?text='+encodeURIComponent(m),w=window.open(u,'_blank');if(!w)location.href=u}
 function tel2wa(t){var n=String(t||'').replace(/\D/g,'');return n.length==8?'506'+n:n}
 function toast(m,k){var d=document.createElement('div');d.className='toast '+(k||'');d.textContent=m;$('toasts').appendChild(d);setTimeout(function(){d.remove()},3300)}
 function fail(e){
@@ -300,6 +303,7 @@ function imprimir(o){
 function switchTab(t){
  if(t=='admin'&&!ses){abrirLogin();return}
  tab=t;
+ barQ();
  ['portal','cotizador','aceite','admin'].forEach(function(x){
   $('tab-'+x).hidden=x!=t;
   $('nav-'+x).classList.toggle('on',x==t);
@@ -383,14 +387,16 @@ function filtroCat(c,b){
 function pintaServ(){
  $('q-serv').innerHTML=SV.map(function(s,i){
   if(cat!='todos'&&s.categoria!=cat)return '';
-  var p=Number(s.precio)||0;
-  return '<div class="svc"><div><b>'+esc(s.nombre)+'</b><div class="mut sm">'+esc(s.detalle||'')+'</div></div><div class="row"><span class="mono">'+(p?crc(p):'A cotizar')+'</span><button class="btn sm" onclick="addQ('+i+')">Agregar</button></div></div>';
+  var p=Number(s.precio)||0,n=0;
+  Q.forEach(function(y){if(y.n==s.nombre)n+=y.q});
+  return '<div class="svc"><div><b>'+esc(s.nombre)+'</b><div class="mut sm">'+esc(s.detalle||'')+'</div>'+(n?'<span class="chip ok">En tu cotización: '+n+'</span>':'')+'</div><div class="row"><span class="mono">'+(p?crc(p):'A cotizar')+'</span><button class="btn sm" onclick="addQ('+i+')">Agregar</button></div></div>';
  }).join('');
 }
 function addQ(i){
  var s=SV[i],p=Number(s.precio)||0,x=Q.filter(function(y){return y.n==s.nombre&&y.p==p})[0];
  if(x)x.q++;else Q.push({n:s.nombre,d:s.detalle||'',p:p,q:1});
  pintaQ();
+ toast('Agregado: '+s.nombre);
 }
 function addCustom(ev){
  ev.preventDefault();
@@ -408,6 +414,12 @@ function pintaQ(){
  }).join('')||'<p class="mut sm">Agrega servicios para armar tu cotización.</p>';
  $('q-tot').textContent=crc(t*(1+T.iva/100));
  $('q-note').hidden=!Q.some(function(x){return !x.p});
+ pintaServ();barQ();
+}
+function barQ(){
+ var n=Q.reduce(function(a,x){return a+x.q},0);
+ $('qbar').hidden=!(n&&tab=='cotizador');
+ $('qbar-t').textContent=n+(n==1?' servicio':' servicios')+', '+crc(qTotal());
 }
 function qItems(){return Q.map(function(x){return {titulo:x.n,detalle:x.d,cant:x.q,precio:x.p}})}
 function qTotal(){var t=0;Q.forEach(function(x){t+=x.p*x.q});return t*(1+T.iva/100)}
@@ -493,7 +505,18 @@ async function pCli(){
   '<div class="dact" style="justify-content:flex-start"><button class="btn gh sm" onclick="formVeh(\''+c.id+'\')">Agregar vehículo</button><button class="btn gh sm" onclick="formCli(\''+c.id+'\')">Editar</button><button class="btn rd sm" onclick="delCli(\''+c.id+'\')">Eliminar</button></div></div>';
  }).join('')||'<p class="mut">Aún no hay clientes.</p>';
 }
-function vehFields(){return '<div class="g2"><label>Placa<input id="v-p" class="mono" maxlength="10" autocapitalize="characters"></label><label>Marca<input id="v-m" maxlength="40"></label><label>Modelo<input id="v-o" maxlength="40"></label><label>Año<input id="v-a" maxlength="4" inputmode="numeric"></label></div>'}
+var MARCAS=['Toyota','Hyundai','Nissan','Suzuki','Kia','Honda','Mitsubishi','Mazda','Chevrolet','Ford','Isuzu','Subaru','Volkswagen','BMW','Mercedes-Benz','Audi','Renault','Peugeot','Jeep','Dodge','Ram','Lexus','Land Rover','Volvo','Fiat','Mini','Porsche','BYD','MG','Chery','Great Wall','JAC','Geely','Changan','Tesla'];
+function vehFields(){
+ return '<div class="g2"><label>Placa<input id="v-p" class="mono" maxlength="10" autocapitalize="characters"></label>'+
+ '<label>Marca<select id="v-ms" onchange="marcaSel()"><option value="">Elige la marca</option>'+MARCAS.map(function(m){return '<option>'+m+'</option>'}).join('')+'<option value="__otra">Otra marca</option></select></label>'+
+ '<label id="v-mw" hidden>Escribe la marca<input id="v-m" maxlength="40"></label>'+
+ '<label>Modelo<input id="v-o" maxlength="40"></label><label>Año<input id="v-a" maxlength="4" inputmode="numeric"></label></div>';
+}
+function marcaSel(){
+ var s=$('v-ms').value;
+ $('v-mw').hidden=s!='__otra';
+ $('v-m').value=s=='__otra'?'':s;
+}
 function formCli(id){
  var c=id?CL.filter(function(x){return x.id==id})[0]:{nombre:'',telefono:''};
  modal('<h3>'+(id?'Editar cliente':'Nuevo cliente')+'</h3><label>Nombre<input id="c-n" maxlength="120" value="'+esc(c.nombre)+'"></label><label>Teléfono (8 dígitos)<input id="c-t" type="tel" maxlength="30" value="'+esc(c.telefono||'')+'"></label>'+(id?'':'<div class="sec">Vehículo</div>'+vehFields())+'<p id="fe" class="err"></p><div class="dact"><button class="btn gh" onclick="cerrar()">Cancelar</button><button class="btn" onclick="guardarCli(\''+(id||'')+'\')">Guardar</button></div>');
@@ -691,6 +714,7 @@ async function cotDel(id){if(!confirm('¿Eliminar esta solicitud?'))return;var r
 /* Registro de cambios de aceite */
 async function pAce(){
  await cargaVH();
+ if(!VH.length){$('pn').innerHTML='<div class="card"><h3>Primero registra un vehículo</h3><p class="mut">Para guardar un cambio de aceite necesitas un cliente con su vehículo.</p><button class="btn" onclick="PV=\'clientes\';pintaPanel()">Ir a Clientes</button></div>';return}
  var r=await sbClient.from('aceite_registros').select('*,vehiculos(placa)').order('fecha',{ascending:false}).limit(100);
  if(r.error)return fail(r.error);
  $('pn').innerHTML='<div class="card"><h3>Registrar cambio de aceite</h3><label>Vehículo<select id="ae-v">'+opcVH('')+'</select></label>'+
