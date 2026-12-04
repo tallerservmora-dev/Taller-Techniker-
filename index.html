@@ -97,6 +97,15 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 #toasts{position:fixed;top:96px;right:12px;left:12px;z-index:60;display:grid;gap:8px;pointer-events:none;max-width:380px;margin-left:auto}
 .toast{background:var(--sf);border:1px solid var(--em);border-radius:12px;padding:10px 14px;font-size:14px}
 .toast.err{border-color:var(--rd)}
+.axb{border-top:1px dashed var(--bd);padding-top:8px;display:grid;gap:8px}
+.mrow{display:flex;gap:6px;flex-wrap:wrap}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tile{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--bd);background:#000}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tl{position:absolute;inset:0}
+.tile .tx{position:absolute;top:3px;right:3px;z-index:2;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:99px;width:24px;height:24px;line-height:22px;font-size:16px;cursor:pointer}
+.tile .tg{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.7);padding:0 6px;border-radius:6px}
+.it .gal{margin-top:8px}
 #qbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--sf);border:1px solid var(--em);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media(min-width:900px){#qbar{display:none!important}}
 #pr{display:none}
@@ -349,17 +358,31 @@ async function buscar(ev){
 function noEncontrado(){
  return '<div class="card"><p style="margin-top:0">No encontramos un vehículo con esos datos. Revisa la placa y los 4 dígitos, o escríbenos.</p><button class="btn wa" onclick="wa(\'Hola, necesito ayuda para consultar mi vehículo.\')">Escribir por WhatsApp</button></div>';
 }
+function galAx(f,fn,cap){
+ var h='';
+ (f.anexos||[]).forEach(function(a,j){
+  if(!fn(a))return;
+  h+='<div class="ax">'+media(a)+'<div class="row"><b>Anexo #'+(j+1)+'</b></div>'+(cap&&a.titulo?'<span class="mut sm">'+esc(a.titulo)+'</span>':'')+'</div>';
+ });
+ return h;
+}
 function pintaPortal(d){
  if(!d){$('pl-res').innerHTML=noEncontrado();return}
  var v=d.vehiculo,h='<div class="card"><div class="row"><div><h3>'+esc((v.marca||'')+' '+(v.modelo||'')+' '+(v.anio||''))+'</h3><span class="mut">Cliente: '+esc(d.cliente)+'</span></div><span class="plate">'+esc(v.placa)+'</span></div></div>';
  if(!d.facturas.length)h+='<div class="card mut">Aún no hay facturas registradas para este vehículo.</div>';
  d.facturas.forEach(function(f,i){
+  var ids={};
+  (f.items||[]).forEach(function(it){if(it.id)ids[it.id]=1});
+  var otros=galAx(f,function(a){return !a.item_id||!ids[a.item_id]},true);
   h+='<div class="card"><div class="row"><h3>Factura #'+pad(f.numero)+'</h3><span class="chip '+(f.estado=='Pagado'?'ok':'wn')+'">'+f.estado+'</span></div>'+
   '<p class="mut sm" style="margin:4px 0 8px">Emisión: '+fd(f.fecha)+(f.vence?', vencimiento: '+fd(f.vence):'')+(f.km?', '+f.km+' km':'')+'</p>'+
-  (f.items||[]).map(function(it){return '<div class="it"><div class="row"><b>'+esc(it.titulo)+'</b><span class="mono">'+crc(it.cant*it.precio)+'</span></div>'+(it.detalle?'<span class="mut sm">'+esc(it.detalle)+'</span>':'')+'</div>'}).join('')+
+  (f.items||[]).map(function(it){
+   var g=it.id?galAx(f,function(a){return a.item_id==it.id},false):'';
+   return '<div class="it"><div class="row"><b>'+esc(it.titulo)+'</b><span class="mono">'+crc(it.cant*it.precio)+'</span></div>'+(it.detalle?'<span class="mut sm">'+esc(it.detalle)+'</span>':'')+(g?'<div class="gal">'+g+'</div>':'')+'</div>';
+  }).join('')+
   '<div class="tot"><span>Total</span><span class="mono">'+crc(totalF(f))+'</span></div>'+
   '<div class="dact" style="justify-content:flex-start"><button class="btn sm" onclick="imprimirF('+i+')">Descargar PDF</button><button class="btn wa sm" onclick="waF('+i+')">Enviar por WhatsApp</button></div>'+
-  (f.anexos&&f.anexos.length?'<div class="sec">Anexos: fotos y videos del trabajo</div><div class="gal">'+f.anexos.map(function(a,j){return '<div class="ax">'+media(a)+'<div class="row"><b>Anexo #'+(j+1)+'</b></div>'+(a.titulo?'<span class="mut sm">'+esc(a.titulo)+'</span>':'')+'</div>'}).join('')+'</div>':'')+'</div>';
+  (otros?'<div class="sec">Otros anexos del trabajo</div><div class="gal">'+otros+'</div>':'')+'</div>';
  });
  $('pl-res').innerHTML=h;
 }
@@ -724,29 +747,35 @@ async function abrirF(id){
   if(!VH.length){toast('Primero registra un cliente con su vehículo.','err');return}
   FE={id:null,vehiculo_id:VH[0].id,fecha:hoy(),vence:mas(hoy(),14),km:'',estado:'Pendiente',items:[],anexos:[]};
  }
+ FE.items.forEach(function(it){if(!it.id)it.id=uid()});
  editorF();
 }
 function editorF(){
- var tot=0,rows=FE.items.map(function(it,i){
+ var tot=0,ids={};
+ FE.items.forEach(function(it){ids[it.id]=1});
+ var rows=FE.items.map(function(it,i){
   tot+=it.cant*it.precio;
+  var mios=FE.anexos.filter(function(a){return a.item_id==it.id});
   return '<div class="ln2"><div class="row"><input list="svl" value="'+esc(it.titulo)+'" placeholder="Servicio o repuesto" onchange="setIt('+i+',\'titulo\',this.value)"><button class="x" onclick="delIt('+i+')">×</button></div>'+
   '<input value="'+esc(it.detalle||'')+'" placeholder="Detalle (marca, medida, observaciones)" onchange="setIt('+i+',\'detalle\',this.value)">'+
-  '<div class="row3"><input type="number" min="0" step="any" value="'+it.cant+'" onchange="setIt('+i+',\'cant\',this.value)"><input type="number" min="0" step="any" value="'+it.precio+'" onchange="setIt('+i+',\'precio\',this.value)"><b class="mono">'+crc(it.cant*it.precio)+'</b></div></div>';
+  '<div class="row3"><input type="number" min="0" step="any" value="'+it.cant+'" onchange="setIt('+i+',\'cant\',this.value)"><input type="number" min="0" step="any" value="'+it.precio+'" onchange="setIt('+i+',\'precio\',this.value)"><b class="mono">'+crc(it.cant*it.precio)+'</b></div>'+
+  '<div class="axb"><div class="sm"><b>Fotos y videos de este servicio</b> <span class="mut">(el cliente los verá)</span></div>'+(mios.length?'<div class="tiles">'+tilesAx(mios)+'</div>':'')+botAx(it.id)+'</div></div>';
  }).join('');
+ var otros=FE.anexos.filter(function(a){return !a.item_id||!ids[a.item_id]});
  var iv=tot*T.iva/100;
- modal('<h3>'+(FE.id?'Factura #'+pad(FE.numero):'Nueva factura')+'</h3>'+
+ modal('<h3>'+(FE.id?'Factura #'+pad(FE.numero):'Nueva factura')+'</h3><p id="upst" class="mut sm"></p>'+
  '<datalist id="svl">'+SV.map(function(s){return '<option value="'+esc(s.nombre)+'">'}).join('')+'</datalist>'+
  '<label>Vehículo<select onchange="FE.vehiculo_id=this.value">'+opcVH(FE.vehiculo_id)+'</select></label>'+
  '<div class="g2"><label>Fecha de emisión<input type="date" value="'+esc(FE.fecha)+'" onchange="FE.fecha=this.value"></label><label>Vencimiento<input type="date" value="'+esc(FE.vence)+'" onchange="FE.vence=this.value"></label>'+
  '<label>Kilometraje<input type="number" min="0" value="'+esc(FE.km)+'" onchange="FE.km=this.value"></label><label>Estado<select onchange="FE.estado=this.value"><option'+(FE.estado=='Pendiente'?' selected':'')+'>Pendiente</option><option'+(FE.estado=='Pagado'?' selected':'')+'>Pagado</option></select></label></div>'+
- '<div class="sec">Servicios (cantidad, precio unitario e importe)</div>'+rows+
+ '<div class="sec">Servicios del trabajo (cantidad, precio unitario e importe)</div>'+rows+
  '<button class="btn gh sm" onclick="addIt()">Agregar servicio</button>'+
  (T.iva?'<div class="row" style="margin-top:8px"><span>IVA '+T.iva+'%</span><span class="mono">'+crc(iv)+'</span></div>':'')+
  '<div class="tot"><span>Total</span><span class="mono">'+crc(tot+iv)+'</span></div>'+
- (FE.id?anexosEd():'<p class="mut sm">Guarda la factura para poder agregar fotos y videos.</p>')+
+ '<div class="sec">Otros anexos (generales)</div>'+(otros.length?'<div class="tiles">'+tilesAx(otros)+'</div>':'')+botAx('')+
  '<div class="dact"><button class="btn gh" onclick="cerrar()">Cerrar</button>'+(FE.id?'<button class="btn rd" onclick="delF()">Eliminar</button>':'')+'<button class="btn gh" onclick="pdfF()">PDF</button><button class="btn wa" onclick="waCli()">WhatsApp</button><button class="btn" onclick="guardarF()">Guardar</button></div>');
 }
-function addIt(){FE.items.push({titulo:'',detalle:'',cant:1,precio:0});editorF()}
+function addIt(){FE.items.push({id:uid(),titulo:'',detalle:'',cant:1,precio:0});editorF()}
 function delIt(i){FE.items.splice(i,1);editorF()}
 function setIt(i,k,v){
  var it=FE.items[i];
@@ -757,14 +786,16 @@ function setIt(i,k,v){
  }
  editorF();
 }
-async function guardarF(){
- if(!FE.vehiculo_id){toast('Elige un vehículo.','err');return}
+async function guardarF(silent){
+ if(!FE.vehiculo_id){toast('Elige un vehículo.','err');return false}
  var items=FE.items.filter(function(x){return String(x.titulo).trim()});
  var d={vehiculo_id:FE.vehiculo_id,fecha:FE.fecha||hoy(),vence:FE.vence||null,km:FE.km?parseInt(FE.km,10):null,estado:FE.estado,items:items,iva_pct:T.iva};
  var r=FE.id?await sbClient.from('facturas').update(d).eq('id',FE.id).select().single():await sbClient.from('facturas').insert(d).select().single();
- if(r.error)return fail(r.error);
+ if(r.error){fail(r.error);return false}
  FE.id=r.data.id;FE.numero=r.data.numero;FE.items=items;
- toast('Factura guardada.');editorF();
+ if(!silent)toast('Factura guardada.');
+ editorF();
+ return true;
 }
 async function delF(){
  if(!confirm('¿Eliminar esta factura y sus anexos?'))return;
@@ -784,11 +815,19 @@ function waCli(){
  wa('Hola '+(c.nombre||'')+', su factura'+(FE.numero?' #'+pad(FE.numero):'')+' de '+T.nombre+' ya está disponible. Vea el detalle, las fotos y los videos del trabajo en '+location.origin+location.pathname+' con su placa '+v.placa+' y los últimos 4 dígitos de su teléfono.',n);
 }
 
-/* Anexos (fotos y videos) */
-function anexosEd(){
- return '<div class="sec">Fotos y videos (anexos)</div>'+FE.anexos.map(function(a,i){
-  return '<div class="ax">'+media(a)+'<div class="row"><b>Anexo #'+(i+1)+'</b><button class="x" onclick="delAx('+i+')">×</button></div><input value="'+esc(a.titulo||'')+'" placeholder="Qué se muestra (ej. Aceite motor 10w30)" onchange="setAxT('+i+',this.value)"></div>';
- }).join('')+'<label class="btn gh sm fl" style="margin-top:10px">Agregar fotos o videos<input type="file" accept="image/*,video/*" multiple hidden onchange="subirAx(this)"></label><p class="mut sm" id="up"></p>';
+/* Anexos (fotos y videos) ligados a cada servicio */
+function tilesAx(lista){
+ return lista.map(function(a){
+  var u=esc(pub(a.path)),i=FE.anexos.indexOf(a);
+  return '<div class="tile">'+(a.tipo=='video'?'<video src="'+u+'#t=0.1" preload="metadata" muted playsinline></video><span class="tg">Video</span>':'<img src="'+u+'" alt="" loading="lazy">')+
+  '<a class="tl" href="'+u+'" target="_blank" rel="noopener"></a><button class="tx" onclick="delAx('+i+')">×</button></div>';
+ }).join('');
+}
+function botAx(itemId){
+ var c='onchange="subirAx(this,\''+itemId+'\')"';
+ return '<div class="mrow"><label class="btn gh sm fl">Tomar foto<input type="file" accept="image/*" capture="environment" hidden '+c+'></label>'+
+ '<label class="btn gh sm fl">Grabar video<input type="file" accept="video/*" capture="environment" hidden '+c+'></label>'+
+ '<label class="btn gh sm fl">Galería<input type="file" accept="image/*,video/*" multiple hidden '+c+'></label></div>';
 }
 function reducir(f){
  return new Promise(function(ok,no){
@@ -803,30 +842,33 @@ function reducir(f){
   im.onerror=no;im.src=u;
  });
 }
-async function subirAx(inp){
- var fs=Array.prototype.slice.call(inp.files);
+function upst(t){var e=$('upst');if(e)e.textContent=t}
+async function subirAx(inp,itemId){
+ var fs=Array.prototype.slice.call(inp.files),it=null,n=0;
+ if(!fs.length)return;
+ if(itemId){
+  it=FE.items.filter(function(x){return x.id==itemId})[0];
+  if(!it||!String(it.titulo).trim()){toast('Primero escribe el nombre del servicio.','err');return}
+ }
+ if(!FE.id){upst('Guardando la factura');if(!(await guardarF(true)))return}
  for(var i=0;i<fs.length;i++){
   var f=fs[i],vid=f.type.indexOf('video/')==0;
   if(!vid&&f.type.indexOf('image/')!=0)continue;
   if(vid&&f.size>52428800){toast('El video pesa más de 50 MB. Grábalo más corto.','err');continue}
-  $('up').textContent='Subiendo '+(i+1)+' de '+fs.length;
+  upst('Subiendo '+(i+1)+' de '+fs.length+(vid?' (los videos pueden tardar)':''));
   try{
    var blob=vid?f:await reducir(f);
    var ext=vid?((f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4'):'jpg';
    var path=FE.id+'/'+uid()+'.'+ext;
    var u=await sbClient.storage.from(BK).upload(path,blob,{contentType:vid?f.type:'image/jpeg'});
    if(u.error)throw u.error;
-   var r=await sbClient.from('anexos').insert({factura_id:FE.id,tipo:vid?'video':'foto',path:path,titulo:'',orden:FE.anexos.length}).select().single();
+   var r=await sbClient.from('anexos').insert({factura_id:FE.id,tipo:vid?'video':'foto',path:path,titulo:it?it.titulo:'',item_id:itemId||null,orden:FE.anexos.length}).select().single();
    if(r.error)throw r.error;
-   FE.anexos.push(r.data);
+   FE.anexos.push(r.data);n++;
   }catch(e){toast('No se pudo subir '+f.name+'.','err')}
  }
  editorF();
-}
-async function setAxT(i,v){
- FE.anexos[i].titulo=v;
- var r=await sbClient.from('anexos').update({titulo:v}).eq('id',FE.anexos[i].id);
- if(r.error)fail(r.error);
+ if(n)toast(n==1?'Anexo agregado.':n+' anexos agregados.');
 }
 async function delAx(i){
  if(!confirm('¿Eliminar este anexo? El cliente ya no lo verá.'))return;
@@ -836,7 +878,6 @@ async function delAx(i){
  if(r.error)return fail(r.error);
  FE.anexos.splice(i,1);editorF();
 }
-
 /* Cotizaciones recibidas */
 async function pCots(){
  var r=await sbClient.from('cotizaciones').select('*').order('created_at',{ascending:false}).limit(100);
