@@ -133,19 +133,101 @@ body>*:not(#pr){display:none!important}
 #pr h2{font-size:18px;margin:14px 0 4px}
 #pr .r{text-align:right}
 }
+/* ===== Sistema de diseño v2: dark automotriz, mobile-first ===== */
+:root{--bg:#070B12;--card:#0F1623;--sf:#151E2D;--bd:rgba(255,255,255,.08);--tx:#F3F4F6;--mut:#9AA6B8;--em:#10B981;--em2:#34D399;--wa:#25D366}
+body{font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
+header{background:rgba(7,11,18,.93);border-bottom:1px solid var(--bd)}
+.hd{max-width:1120px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand .logo{width:50px;height:50px;border-radius:14px;flex:none;border:1px solid var(--bd);background:#000;object-fit:contain;cursor:pointer}
+.bt{min-width:0}
+.bn{background:none;border:0;padding:0;color:var(--tx);text-align:left;cursor:pointer;font:inherit}
+.bn b{display:block;font-size:16px;font-weight:800;line-height:1.15}
+.bn b i{font-style:normal;color:var(--em)}
+.bs{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:5px}
+.bs small{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.08em}
+.wapill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:#4ADE80;font-weight:700;font-size:13px;text-decoration:none}
+.acts{flex:none;display:flex;gap:6px;align-items:center}
+nav{padding:0 14px 8px}
+nav button{min-height:44px;border-radius:12px}
+main{padding-top:18px}
+.card{border:1px solid var(--bd);border-radius:18px;padding:18px}
+.btn{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;border-radius:14px}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.x{min-width:44px;min-height:44px}
+input,select,textarea{min-height:48px;font-size:16px;border-radius:12px;background:#0A101A;border:1px solid var(--bd)}
+textarea{min-height:96px}
+input[type=checkbox],input[type=radio]{min-height:0}
+label{font-size:13.5px;margin:12px 0 0}
+.ft{max-width:1120px;margin:20px auto 0;padding:18px 14px calc(26px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;border-top:1px solid var(--bd)}
+.ftl{display:flex;gap:16px;align-items:center}
+.ft a,.ft .lnk{color:var(--mut);background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;cursor:pointer}
+.hero2{border:1px solid var(--bd);border-radius:22px;padding:20px;background:radial-gradient(120% 130% at 100% 0%,rgba(16,185,129,.16),transparent 55%),var(--card)}
+.hero2 h2{font-size:27px;font-weight:800;line-height:1.1;margin:0 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.bchip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#6EE7B7;font-size:12.5px;font-weight:700}
+.srch2{display:grid;gap:4px;margin-top:6px}
+.srch2 .btn{margin-top:10px}
+.plateinput{font:800 24px/1 "JetBrains Mono",monospace!important;letter-spacing:.18em;text-transform:uppercase;text-align:center;background:#fff!important;color:#111!important;border:2px solid #111!important;min-height:58px}
+.plateinput::placeholder{color:#9CA3AF}
+.tel4{font:700 22px/1 "JetBrains Mono",monospace!important;letter-spacing:.45em;text-align:center;min-height:54px}
+@media(min-width:760px){.srch2{grid-template-columns:1.2fr 1fr auto;align-items:end;gap:12px}.srch2 .btn{margin-top:0}}
+.sech{font-size:17px;margin:6px 0 -4px;padding-left:10px;border-left:3px solid var(--em)}
+.step{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 16px 18px}
+.step h3{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:2px}
+.step .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--em);color:#06201A;font-size:13px;font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0A101A;border:1px solid var(--bd);border-radius:14px;padding:4px;margin-top:6px}
+.seg button{min-height:46px;border:0;border-radius:10px;background:transparent;color:#C7D0DC;font-weight:700;font-size:15px;cursor:pointer}
+.seg button.on{background:var(--em);color:#06201A}
+.sol-act{display:grid;gap:10px}
+.sol-act .btn{width:100%}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--bd)}
+.wabtn{background:transparent;border:1.5px solid var(--wa);color:#4ADE80}
+.calc{border-radius:16px;padding:16px;border:1px solid var(--bd);background:#0A101A;margin-top:6px}
+.calc .big{font-size:22px;font-weight:800;line-height:1.2}
+.meter{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 8px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--gr);transition:width .35s}
+.calc.wn{border-color:rgba(245,158,11,.45)}.calc.wn .meter i{background:var(--am)}
+.calc.rd{border-color:rgba(248,113,113,.5)}.calc.rd .meter i{background:var(--rd)}
+.calc.ok{border-color:rgba(34,197,94,.4)}
+.load{display:flex;align-items:center;gap:10px;color:var(--mut);padding:14px 0}
+.sp{width:18px;height:18px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--em);border-radius:50%;animation:gir .8s linear infinite}
+@keyframes gir{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sp{animation:none}.meter i{transition:none}}
+.gal2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:700px){.gal2{grid-template-columns:repeat(5,1fr)}}
+.gt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:#000}
+.gt img,.gt video{width:100%;height:100%;object-fit:cover;display:block}
+.gt a{position:absolute;inset:0}
+.gt .cp{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:11px;padding:16px 6px 5px;color:#fff;pointer-events:none}
+.warn{border-radius:0}
+
+/* ===== Pulido v3: toque 48px, encabezado en una línea, navegación con pista, consulta compacta ===== */
+.wapill{white-space:nowrap;font-size:12px;padding:0 10px;min-height:36px}
+nav{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent);scroll-snap-type:x proximity;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{min-height:48px;scroll-snap-align:center}
+#b-install,#b-login,#b-logout,.btn.sm,.seg button{min-height:48px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #34D399;outline-offset:2px}
+.hero2.compact h2,.hero2.compact>p,.hero2.compact [class*=chip]{display:none}
+.hero2.compact{padding-top:14px;padding-bottom:14px}
 </style>
 </head>
 <body>
 <header>
 <div class="hd">
- <button class="brand" onclick="switchTab('portal')">
-  <img class="logo" src="https://res.cloudinary.com/dywyhhzx1/image/upload/w_300,q_auto/v1796510545/IMG-20261201-WA0197_2_gc2kcc.jpg" crossorigin="anonymous" alt="Logo" onerror="logoErr(this)">
-  <span><b>Servicio Automotriz <i>Bryan Mora</i></b><small>TECHNIKER EV+, WhatsApp +506 7008-2741</small></span>
- </button>
+ <div class="brand">
+  <img class="logo" src="https://res.cloudinary.com/dywyhhzx1/image/upload/w_300,q_auto/v1796510545/IMG-20261201-WA0197_2_gc2kcc.jpg" crossorigin="anonymous" alt="Logo del taller" onclick="switchTab('portal')" onerror="logoErr(this)">
+  <div class="bt">
+   <button class="bn" onclick="switchTab('portal')"><b>Servicio Automotriz <i>Bryan Mora</i></b></button>
+   <div class="bs"><small>TECHNIKER EV+</small><a class="wapill" href="https://wa.me/50670082741" target="_blank" rel="noopener">WhatsApp 7008-2741</a></div>
+  </div>
+ </div>
  <div class="acts">
-  <button class="btn bl sm" onclick="abrirInstalar()">Instalar app</button>
-  <button class="btn gh sm" id="b-login" onclick="abrirLogin()">Acceso taller</button>
-  <button class="btn rd sm" id="b-logout" onclick="salir()" hidden>Cerrar sesión</button>
+  <button class="btn bl sm" id="b-install" onclick="abrirInstalar()">Instalar app</button>
+  <button class="btn gh sm" id="b-logout" onclick="salir()" hidden>Cerrar sesión</button>
  </div>
 </div>
 <nav>
@@ -161,75 +243,89 @@ body>*:not(#pr){display:none!important}
 <main>
 <!-- PORTAL CLIENTE -->
 <section id="tab-portal">
- <div class="hero">
-  <span class="tag">Expediente digital y evidencia automotriz</span>
-  <h2>Consulta tu factura, reparaciones y anexos por placa</h2>
-  <p class="mut" style="margin:0;max-width:640px">Revisa los trabajos realizados en Servicio Automotriz Bryan Mora, descarga tu factura en PDF o envíala por WhatsApp al <b style="color:var(--gr)" class="mono">+506 7008-2741</b>.</p>
-  <form class="srch" onsubmit="buscar(event)">
-   <input id="pl-placa" class="mono" placeholder="Placa, ej. BJM-123" autocapitalize="characters" maxlength="10" required>
-   <input id="pl-tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Últimos 4 dígitos de tu teléfono" required>
-   <button class="btn">Buscar placa</button>
+ <div class="hero2">
+  <h2>Tu vehículo, al día</h2>
+  <p class="mut" style="margin:0">Consulta tu cotización, factura y el avance de tu reparación, con fotos y videos del trabajo.</p>
+  <div class="chips"><span class="bchip">Factura PDF</span><span class="bchip">Evidencia foto y video</span><span class="bchip">WhatsApp</span></div>
+  <form class="srch2" onsubmit="buscar(event)">
+   <label>Placa<input id="pl-placa" class="plateinput" placeholder="BJM123" autocapitalize="characters" autocomplete="off" maxlength="10" required></label>
+   <label>Últimos 4 dígitos de tu teléfono<input id="pl-tel" class="tel4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off" required></label>
+   <button class="btn">Consultar mi vehículo</button>
   </form>
-  <p class="mut sm" style="margin:10px 0 0">Por tu privacidad pedimos los últimos 4 dígitos del teléfono que dejaste en el taller.</p>
+  <p class="mut sm" style="margin:10px 0 0">Los 4 dígitos protegen tu información: son los del teléfono que dejaste en el taller.</p>
  </div>
- <div id="pl-res"></div>
+ <div id="pl-res" aria-live="polite"></div>
 </section>
-
 <!-- SOLICITAR REVISIÓN -->
 <section id="tab-cotizador" hidden>
  <div>
   <h2 style="font-size:28px;font-weight:800">Solicitar revisión</h2>
-  <p class="mut" style="margin:4px 0 0">El precio depende de tu vehículo (marca, modelo y año) y de lo que necesite. Cuéntanos qué le pasa y los datos del carro: el taller lo revisa y te prepara la cotización con repuestos y mano de obra.</p>
+  <p class="mut" style="margin:4px 0 0">El precio depende de tu vehículo y de lo que necesite. Cuéntanos qué pasa: el taller lo revisa y te prepara la cotización con repuestos y mano de obra. Aquí no se muestran precios.</p>
  </div>
- <form class="card" id="sol-form" onsubmit="enviarSol(event)">
-  <h3>Tus datos</h3>
-  <div class="g2"><label>Nombre<input id="s-nom" maxlength="100" autocomplete="name"></label><label>Teléfono<input id="s-tel" type="tel" maxlength="30" autocomplete="tel"></label></div>
-  <div class="sec">Tu vehículo</div>
-  <div class="g2">
-   <label>Placa<input id="s-pl" class="mono" maxlength="10" autocapitalize="characters"></label>
-   <label>Marca<select id="s-ms" onchange="marcaPub()"></select></label>
-   <label id="s-mw" hidden>Escribe la marca<input id="s-m" maxlength="40"></label>
-   <label>Modelo<input id="s-mo" maxlength="60"></label>
-   <label>Año<input id="s-an" maxlength="4" inputmode="numeric"></label>
-   <label>Transmisión<select id="s-tr"><option value="">No sé</option><option>Manual</option><option>Automática</option></select></label>
-   <label>Kilometraje<input id="s-km" type="number" min="0" max="1999999"></label>
+ <form id="sol-form" onsubmit="enviarSol(event)" style="display:grid;gap:14px">
+  <div class="step">
+   <h3><span class="n">1</span>Tus datos</h3>
+   <div class="g2"><label>Nombre<input id="s-nom" maxlength="100" autocomplete="name"></label><label>Teléfono<input id="s-tel" type="tel" maxlength="30" autocomplete="tel"></label></div>
   </div>
-  <div class="sec">¿Qué necesita?</div>
-  <div id="sol-serv"></div>
-  <label>Cuéntanos qué le pasa o qué quieres revisar<textarea id="s-msg" rows="4" maxlength="1000"></textarea></label>
-  <label>Día que prefieres venir (opcional)<input id="s-fecha" type="date"></label>
+  <div class="step">
+   <h3><span class="n">2</span>Tu vehículo</h3>
+   <div class="g2">
+    <label>Placa<input id="s-pl" class="mono" maxlength="10" autocapitalize="characters" style="text-transform:uppercase"></label>
+    <label>Marca<select id="s-ms" onchange="marcaPub()"></select></label>
+    <label id="s-mw" hidden>Escribe la marca<input id="s-m" maxlength="40"></label>
+    <label>Modelo<input id="s-mo" maxlength="60"></label>
+    <label>Año<input id="s-an" maxlength="4" inputmode="numeric"></label>
+    <label>Kilometraje<input id="s-km" type="number" inputmode="numeric" min="0" max="1999999"></label>
+   </div>
+   <label>Transmisión</label>
+   <div class="seg" role="group" aria-label="Transmisión">
+    <button type="button" class="on" onclick="setTr('',this)">No sé</button>
+    <button type="button" onclick="setTr('Manual',this)">Manual</button>
+    <button type="button" onclick="setTr('Automática',this)">Automática</button>
+   </div>
+   <input type="hidden" id="s-tr" value="">
+  </div>
+  <div class="step">
+   <h3><span class="n">3</span>Diagnóstico y fecha</h3>
+   <label>¿Qué necesita?</label>
+   <div id="sol-serv"></div>
+   <label>Cuéntanos qué le pasa o qué quieres revisar<textarea id="s-msg" rows="4" maxlength="1000"></textarea></label>
+   <label>Día que prefieres venir (opcional)<input id="s-fecha" type="date"></label>
+  </div>
   <input id="s-web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div style="display:grid;gap:8px;margin-top:14px"><button class="btn">Enviar solicitud</button><button type="button" class="btn wa" onclick="waSol()">Enviar por WhatsApp</button></div>
+  <div class="sol-act">
+   <button class="btn">Enviar solicitud al taller</button>
+   <div class="or"><span>o si prefieres</span></div>
+   <button type="button" class="btn wabtn" onclick="waSol()">Escribir directo por WhatsApp</button>
+  </div>
  </form>
 </section>
-
 <!-- CONTROL DE ACEITE -->
 <section id="tab-aceite" hidden>
  <div>
   <h2 style="font-size:28px;font-weight:800">Control de aceite</h2>
-  <p class="mut" style="margin:4px 0 0">Calcula cuándo toca tu próximo cambio o consulta el historial que el taller registró para tu vehículo.</p>
+  <p class="mut" style="margin:4px 0 0">Calcula cuánto falta para tu próximo cambio o consulta el historial que registró el taller.</p>
  </div>
  <div class="card">
   <h3>Calculadora de próximo cambio</h3>
   <div class="g3">
-   <label>Km actual<input id="ac-km" type="number" min="0" oninput="calcAceite()"></label>
-   <label>Km del último cambio<input id="ac-ult" type="number" min="0" oninput="calcAceite()"></label>
-   <label>Intervalo entre cambios (km)<input id="ac-int" type="number" min="1" value="5000" oninput="calcAceite()"></label>
+   <label>Km actual<input id="ac-km" type="number" inputmode="numeric" min="0" oninput="calcAceite()"></label>
+   <label>Km del último cambio<input id="ac-ult" type="number" inputmode="numeric" min="0" oninput="calcAceite()"></label>
+   <label>Intervalo entre cambios (km)<input id="ac-int" type="number" inputmode="numeric" min="1" value="5000" oninput="calcAceite()"></label>
   </div>
   <p class="mut sm">El intervalo depende de tu aceite y del fabricante. Ajústalo según lo que te recomiende el taller.</p>
-  <div id="ac-calc"></div>
+  <div id="ac-calc" aria-live="polite"></div>
  </div>
  <div class="card">
   <h3>Historial de tu vehículo</h3>
-  <form class="srch" style="max-width:none" onsubmit="buscarAceite(event)">
-   <input id="ac-placa" class="mono" placeholder="Placa" autocapitalize="characters" maxlength="10" required>
-   <input id="ac-tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Últimos 4 dígitos de tu teléfono" required>
-   <button class="btn">Consultar</button>
+  <form class="srch2" style="max-width:none" onsubmit="buscarAceite(event)">
+   <label>Placa<input id="ac-placa" class="plateinput" placeholder="BJM123" autocapitalize="characters" autocomplete="off" maxlength="10" required></label>
+   <label>Últimos 4 dígitos de tu teléfono<input id="ac-tel" class="tel4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off" required></label>
+   <button class="btn">Consultar historial</button>
   </form>
  </div>
- <div id="ac-res"></div>
+ <div id="ac-res" aria-live="polite"></div>
 </section>
-
 <!-- PANEL TALLER -->
 <section id="tab-admin" hidden>
  <div class="sub" id="pn-nav"></div>
@@ -237,6 +333,10 @@ body>*:not(#pr){display:none!important}
  <div id="pn"></div>
 </section>
 </main>
+<footer class="ft">
+ <span>© <span id="ft-y">2026</span> Servicio Automotriz Bryan Mora</span>
+ <span class="ftl"><a href="https://wa.me/50670082741" target="_blank" rel="noopener">WhatsApp</a><button class="lnk" id="b-login" onclick="abrirLogin()">Acceso taller</button></span>
+</footer>
 
 <dialog id="dlg"><div id="dtoasts"></div><div id="dlgb"></div></dialog>
 <div id="pr"></div>
@@ -346,16 +446,21 @@ function switchTab(t){
   $('tab-'+x).hidden=x!=t;
   $('nav-'+x).classList.toggle('on',x==t);
  });
+ try{$('nav-'+t).scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
  if(t=='admin')pintaPanel();
  window.scrollTo(0,0);
 }
+function esApp(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}
+function esDev(){return location.protocol=='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]dev(=1)?(&|$)/.test(location.search)}
 function sesUI(){
  $('nav-admin').hidden=!ses;
  $('b-login').hidden=!!ses;
  $('b-logout').hidden=!ses;
+ $('b-install').hidden=!!ses||esApp();
+ $('cfgmsg').hidden=!!sbClient||!esDev();
 }
 function abrirLogin(){
- if(!sbClient){toast('Supabase aún no está configurado.','err');return}
+ if(!sbClient){toast('El acceso del taller no está disponible por el momento.','err');return}
  modal('<h3>Acceso taller</h3><label>Correo<input id="lg-e" type="email" autocomplete="username"></label><label>Contraseña<input id="lg-p" type="password" autocomplete="current-password"></label><p id="lg-err" class="err"></p><div class="dact"><button class="btn gh" onclick="cerrar()">Cancelar</button><button class="btn" onclick="login()">Entrar</button></div>');
 }
 async function login(){
@@ -379,8 +484,8 @@ async function consultar(p,t){
 }
 async function buscar(ev){
  ev.preventDefault();
- if(!sbClient){toast('El sistema aún no está conectado a Supabase.','err');return}
- $('pl-res').innerHTML='<p class="mut">Buscando</p>';
+ if(!sbClient){toast('Por ahora no podemos consultar en línea. Escríbenos por WhatsApp y con gusto te ayudamos.','err');return}
+ $('pl-res').innerHTML='<div class="load"><span class="sp"></span>Buscando tu vehículo…</div>';
  ULT=await consultar($('pl-placa').value.trim(),$('pl-tel').value.trim());
  pintaPortal(ULT);
 }
@@ -410,10 +515,43 @@ function itemsHtml(f){
  });
  return h;
 }
+function estadoVeh(d){
+ var u=d.facturas[0];
+ if(!u)return ['Sin trabajos registrados','wn'];
+ if(u.tipo=='Factura'){
+  var a=u.avance||'Recibido';
+  return [a=='Entregado'?'Entregado':a=='Listo'?'Listo para retirar':'En trabajo: '+a.toLowerCase(),a=='Entregado'||a=='Listo'?'ok':'wn'];
+ }
+ return ['Cotización '+String(u.estado).toLowerCase(),u.estado=='Aprobada'?'ok':u.estado=='Rechazada'?'rd':'wn'];
+}
+function bloqueAceite(d){
+ var a=(d.aceite||[])[0],v=d.vehiculo;
+ if(!a)return '<div class="card"><b>Próximo mantenimiento</b><p class="mut sm" style="margin:6px 0 0">Aún no hay cambios de aceite registrados para este vehículo.</p></div>';
+ var e=estAce(a);
+ return '<div class="card"><div class="row"><b>Próximo mantenimiento</b><span class="chip '+e[1]+'">'+e[0]+'</span></div>'+
+ '<p style="margin:10px 0 4px">Cambio de aceite'+(a.prox_km?' a los <b class="mono">'+Number(a.prox_km).toLocaleString('es-CR')+' km</b>':'')+(a.prox_km&&a.prox_fecha?' o ':'')+(a.prox_fecha?'el <b>'+fd(a.prox_fecha)+'</b>':'')+'</p>'+
+ '<span class="mut sm">Último cambio: '+fd(a.fecha)+(a.km?', '+Number(a.km).toLocaleString('es-CR')+' km':'')+'</span>'+
+ '<div class="dact" style="justify-content:flex-start"><button class="btn wa sm" onclick="wa(\'Hola, quisiera agendar mi próximo mantenimiento. Placa '+esc(v.placa)+'.\')">Agendar por WhatsApp</button></div></div>';
+}
+function galeriaTodos(d){
+ var t='';
+ d.facturas.forEach(function(f){
+  (f.anexos||[]).forEach(function(a){
+   var u=esc(pub(a.path));
+   t+='<div class="gt">'+(a.tipo=='video'?'<video src="'+u+'#t=0.1" preload="metadata" muted playsinline></video>':'<img src="'+u+'" alt="" loading="lazy">')+'<a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir"></a><span class="cp">'+esc(a.titulo||docEtq(f))+'</span></div>';
+  });
+ });
+ return t?'<h3 class="sech">Galería de evidencia</h3><div class="gal2">'+t+'</div>':'';
+}
 function pintaPortal(d){
+ var hh=document.querySelector('.hero2');if(hh)hh.classList.toggle('compact',!!d);
  if(!d){$('pl-res').innerHTML=noEncontrado();return}
- var v=d.vehiculo,h='<div class="card"><div class="row"><div><h3>'+esc((v.marca||'')+' '+(v.modelo||'')+' '+(v.anio||''))+'</h3><span class="mut">Cliente: '+esc(d.cliente)+'</span></div><span class="plate">'+esc(v.placa)+'</span></div></div>';
- if(!d.facturas.length)h+='<div class="card mut">Aún no hay cotizaciones ni facturas para este vehículo.</div>';
+ var v=d.vehiculo,es=estadoVeh(d),n=d.facturas.length;
+ var h='<div class="card"><div class="row"><div><h3 style="font-size:20px">'+esc((v.marca||'')+' '+(v.modelo||'')+' '+(v.anio||''))+'</h3><span class="mut">Cliente: '+esc(d.cliente)+'</span></div><span class="plate">'+esc(v.placa)+'</span></div>'+
+ '<div class="chips" style="margin:12px 0 0"><span class="chip '+es[1]+'">'+es[0]+'</span><span class="chip">'+n+(n==1?' documento':' documentos')+'</span></div></div>';
+ h+=bloqueAceite(d);
+ h+='<h3 class="sech">Historial de reparaciones</h3>';
+ if(!n)h+='<div class="card mut">Aún no hay cotizaciones ni facturas para este vehículo.</div>';
  d.facturas.forEach(function(f,i){
   var ids={},esC=f.tipo=='Cotización';
   (f.items||[]).forEach(function(it){if(it.id)ids[it.id]=1});
@@ -427,9 +565,9 @@ function pintaPortal(d){
   (esC&&f.estado=='Pendiente'?'<button class="btn gh sm" onclick="apruebaF('+i+')">Aprobar por WhatsApp</button>':'')+'</div>'+
   (otros?'<div class="sec">Otros anexos del trabajo</div><div class="gal">'+otros+'</div>':'')+'</div>';
  });
+ h+=galeriaTodos(d);
  $('pl-res').innerHTML=h;
-}
-function imprimirF(i){
+}function imprimirF(i){
  var f=ULT.facturas[i];
  descargarPdf(docObj(f,ULT.cliente,ULT.vehiculo),nomPdf(f));
 }
@@ -473,12 +611,12 @@ async function enviarSol(ev){
  if($('s-web').value)return;
  var d=datosSol(),e=validaSol(d);
  if(e){toast(e,'err');return}
- if(!sbClient){toast('El sistema aún no está conectado a Supabase.','err');return}
+ if(!sbClient){toast('Por ahora no podemos consultar en línea. Escríbenos por WhatsApp y con gusto te ayudamos.','err');return}
  var r=await sbClient.from('cotizaciones').insert({nombre:d.nombre,telefono:d.tel,placa:d.placa,marca:d.marca,modelo:d.modelo||null,anio:d.anio||null,km:d.km,transmision:d.trans||null,fecha_pref:d.fecha||null,
   items:d.serv.map(function(n){return {titulo:n,cant:1}}),mensaje:d.msg||null});
  if(r.error){toast('No se pudo enviar. Inténtalo de nuevo o usa WhatsApp.','err');return}
  toast('Solicitud enviada. El taller te contactará.');
- $('sol-form').reset();marcaPub();
+ $('sol-form').reset();marcaPub();setTr('');
 }
 function waSol(){
  var d=datosSol(),e=validaSol(d);
@@ -605,16 +743,25 @@ function pdfDoc(o){
 }
 
 /* ---------- Control de aceite ---------- */
+function fmtKm(n){return Number(n).toLocaleString('es-CR')}
 function calcAceite(){
  var k=parseFloat($('ac-km').value),u=parseFloat($('ac-ult').value),n=parseFloat($('ac-int').value),el=$('ac-calc');
- if(isNaN(k)||isNaN(u)||!n){el.innerHTML='';return}
- var p=u+n,f=p-k;
- el.innerHTML='<p style="margin:10px 0 0">Próximo cambio a los <b class="mono">'+p.toLocaleString('es-CR')+' km</b>. '+(f>=0?'Faltan <b class="mono">'+f.toLocaleString('es-CR')+' km</b>.':'<span class="chip rd">Vencido por '+(-f).toLocaleString('es-CR')+' km</span>')+'</p>';
+ if(isNaN(k)||isNaN(u)||!(n>0)){el.innerHTML='<p class="mut sm" style="margin:10px 0 0">Escribe los tres datos y verás el resultado al instante.</p>';return}
+ var p=u+n,f=p-k,uso=Math.max(0,(k-u)/n),pct=Math.min(100,Math.round(uso*100)),cls=uso>1?'rd':uso>=0.8?'wn':'ok';
+ el.innerHTML='<div class="calc '+cls+'"><div class="big">'+(f>=0?'Faltan <span class="mono">'+fmtKm(f)+' km</span>':'Vencido por <span class="mono">'+fmtKm(-f)+' km</span>')+'</div>'+
+ '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
+ '<div class="row mut sm"><span>Último: '+fmtKm(u)+' km</span><span>Próximo: '+fmtKm(p)+' km</span></div>'+
+ '<p class="sm" style="margin:10px 0 0">'+(uso>1?'Tu cambio ya pasó. Te recomendamos agendarlo pronto.':uso>=0.8?'Se acerca el momento de tu cambio.':'Vas bien: tu aceite está al día.')+'</p></div>';
+}
+function setTr(v,b){
+ $('s-tr').value=v;
+ var bs=document.querySelectorAll('.seg button');
+ Array.prototype.forEach.call(bs,function(x){x.classList.toggle('on',b?x==b:x.textContent=='No sé')});
 }
 async function buscarAceite(ev){
  ev.preventDefault();
- if(!sbClient){toast('El sistema aún no está conectado a Supabase.','err');return}
- $('ac-res').innerHTML='<p class="mut">Buscando</p>';
+ if(!sbClient){toast('Por ahora no podemos consultar en línea. Escríbenos por WhatsApp y con gusto te ayudamos.','err');return}
+ $('ac-res').innerHTML='<div class="load"><span class="sp"></span>Buscando el historial…</div>';
  pintaAceite(await consultar($('ac-placa').value.trim(),$('ac-tel').value.trim()));
 }
 function estAce(r){
@@ -645,7 +792,7 @@ function pintaPanel(){
  var P=[['facturas','Cotizar y facturar'],['clientes','Clientes'],['cots','Solicitudes'],['aceite','Aceite'],['servicios','Servicios'],['respaldo','Respaldo']];
  $('pn-nav').innerHTML=P.map(function(x){return '<button class="'+(PV==x[0]?'on':'')+'" onclick="PV=\''+x[0]+'\';pintaPanel()">'+x[1]+'</button>'}).join('');
  $('pn-aviso').innerHTML=PV=='respaldo'?'':avisoResp();
- $('pn').innerHTML='<p class="mut">Cargando</p>';
+ $('pn').innerHTML='<div class="load"><span class="sp"></span>Cargando…</div>';
  ({facturas:pFact,clientes:pCli,cots:pCots,aceite:pAce,servicios:pServ,respaldo:pResp})[PV]();
 }
 async function cargaVH(){
@@ -1161,8 +1308,8 @@ async function arrancar(){
    ses=s.data.session;
   }
  }
- $('cfgmsg').hidden=!!sbClient;
- sesUI();
+  sesUI();
+ $('ft-y').textContent=new Date().getFullYear();calcAceite();
  await cargarServicios();
  pintaServ();
 }
