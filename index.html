@@ -202,6 +202,11 @@ label{font-size:13.5px;margin:12px 0 0}
 .gt img,.gt video{width:100%;height:100%;object-fit:cover;display:block}
 .gt a{position:absolute;inset:0}
 .gt .cp{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:11px;padding:16px 6px 5px;color:#fff;pointer-events:none}
+.gt .vtg{position:absolute;top:6px;left:6px;background:rgba(16,185,129,.92);color:#06201A;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.04em;pointer-events:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 12px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi b{font-size:18px;font-weight:800}
 .warn{border-radius:0}
 
 /* ===== Pulido v3: toque 48px, encabezado en una línea, navegación con pista, consulta compacta ===== */
@@ -538,7 +543,7 @@ function galeriaTodos(d){
  d.facturas.forEach(function(f){
   (f.anexos||[]).forEach(function(a){
    var u=esc(pub(a.path));
-   t+='<div class="gt">'+(a.tipo=='video'?'<video src="'+u+'#t=0.1" preload="metadata" muted playsinline></video>':'<img src="'+u+'" alt="" loading="lazy">')+'<a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir"></a><span class="cp">'+esc(a.titulo||docEtq(f))+'</span></div>';
+   t+='<div class="gt">'+(a.tipo=='video'?'<video src="'+u+'#t=0.1" preload="metadata" muted playsinline></video><span class="vtg">▶ VIDEO</span>':'<img src="'+u+'" alt="" loading="lazy">')+'<a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir"></a><span class="cp">'+esc(a.titulo||docEtq(f))+'</span></div>';
   });
  });
  return t?'<h3 class="sech">Galería de evidencia</h3><div class="gal2">'+t+'</div>':'';
@@ -606,17 +611,24 @@ function validaSol(d){
  if(!d.serv.length&&!d.msg)return 'Marca lo que necesitas o cuéntanos qué le pasa al vehículo.';
  return '';
 }
+var envBusy=false;
 async function enviarSol(ev){
  ev.preventDefault();
- if($('s-web').value)return;
+ if(envBusy||$('s-web').value)return;
  var d=datosSol(),e=validaSol(d);
  if(e){toast(e,'err');return}
  if(!sbClient){toast('Por ahora no podemos consultar en línea. Escríbenos por WhatsApp y con gusto te ayudamos.','err');return}
- var r=await sbClient.from('cotizaciones').insert({nombre:d.nombre,telefono:d.tel,placa:d.placa,marca:d.marca,modelo:d.modelo||null,anio:d.anio||null,km:d.km,transmision:d.trans||null,fecha_pref:d.fecha||null,
-  items:d.serv.map(function(n){return {titulo:n,cant:1}}),mensaje:d.msg||null});
- if(r.error){toast('No se pudo enviar. Inténtalo de nuevo o usa WhatsApp.','err');return}
- toast('Solicitud enviada. El taller te contactará.');
- $('sol-form').reset();marcaPub();setTr('');
+ var btn=ev.target.querySelector('button:not([type=button])');
+ envBusy=true;if(btn){btn.disabled=true;btn.textContent='Enviando…'}
+ try{
+  var r=await sbClient.from('cotizaciones').insert({nombre:d.nombre,telefono:d.tel,placa:d.placa,marca:d.marca,modelo:d.modelo||null,anio:d.anio||null,km:d.km,transmision:d.trans||null,fecha_pref:d.fecha||null,
+   items:d.serv.map(function(n){return {titulo:n,cant:1}}),mensaje:d.msg||null});
+  if(r.error){toast('No se pudo enviar. Inténtalo de nuevo o usa WhatsApp.','err');return}
+  toast('Solicitud enviada. El taller te contactará.');
+  $('sol-form').reset();marcaPub();setTr('');
+ }finally{
+  envBusy=false;if(btn){btn.disabled=false;btn.textContent='Enviar solicitud al taller'}
+ }
 }
 function waSol(){
  var d=datosSol(),e=validaSol(d);
@@ -768,6 +780,13 @@ function estAce(r){
  if(r.prox_fecha){var d=(new Date(r.prox_fecha+'T12:00:00')-new Date())/864e5;if(d<0)return ['Vencido','rd'];if(d<=30)return ['Próximo','wn']}
  return ['Al día','ok'];
 }
+function usarEnCalc(ult,prox){
+ if(ult)$('ac-ult').value=ult;
+ if(ult&&prox&&prox>ult)$('ac-int').value=prox-ult;
+ calcAceite();
+ $('ac-km').focus();
+ toast('Datos cargados en la calculadora.');
+}
 function pintaAceite(d){
  if(!d){$('ac-res').innerHTML=noEncontrado();return}
  var a=d.aceite||[],v=d.vehiculo;
@@ -778,7 +797,7 @@ function pintaAceite(d){
  (a[0].prox_km||a[0].prox_fecha?'<p>Próximo cambio: '+(a[0].prox_km?'<b class="mono">'+a[0].prox_km.toLocaleString('es-CR')+' km</b>':'')+(a[0].prox_km&&a[0].prox_fecha?' o ':'')+(a[0].prox_fecha?'<b>'+fd(a[0].prox_fecha)+'</b>':'')+'.</p>':'')+
  (ACPK?'<label>Mi kilometraje actual<input id="ac-k2" type="number" min="0" oninput="kmAce()"></label><p id="ac-k2r"></p>':'')+
  '<table><tr><th>Fecha</th><th>Km</th><th>Aceite</th></tr>'+a.map(function(r){return '<tr><td>'+fd(r.fecha)+'</td><td class="mono">'+(r.km||'')+'</td><td>'+esc(r.tipo||'')+'</td></tr>'}).join('')+'</table>'+
- '<div class="dact" style="justify-content:flex-start"><button class="btn wa sm" onclick="wa(\'Hola, quisiera agendar un cambio de aceite para mi vehículo, placa '+esc(v.placa)+'.\')">Agendar por WhatsApp</button></div></div>';
+ '<div class="dact" style="justify-content:flex-start">'+(a[0].km?'<button class="btn gh sm" onclick="usarEnCalc('+a[0].km+','+(a[0].prox_km||0)+')">Pasar a calculadora</button>':'')+'<button class="btn wa sm" onclick="wa(\'Hola, quisiera agendar un cambio de aceite para mi vehículo, placa '+esc(v.placa)+'.\')">Agendar por WhatsApp</button></div></div>';
 }
 function kmAce(){
  var k=parseFloat($('ac-k2').value),el=$('ac-k2r');
@@ -876,7 +895,15 @@ async function pFact(){
  var r=await sbClient.from('facturas').select('*,vehiculos(placa,marca,modelo,clientes(nombre,telefono))').order('created_at',{ascending:false}).limit(300);
  if(r.error)return fail(r.error);
  FL=r.data;
+ var cPend=0,fPend=0,fPag=0;
+ FL.forEach(function(f){
+  var t=totalF(f);
+  if(f.tipo=='Cotización'&&f.estado=='Pendiente')cPend++;
+  else if(f.tipo=='Factura'&&f.estado=='Pendiente')fPend+=t;
+  else if(f.tipo=='Factura'&&f.estado=='Pagado')fPag+=t;
+ });
  $('pn').innerHTML='<h3>Cotizaciones y facturas</h3>'+
+ '<div class="kpis"><div class="kpi"><small>Cotizaciones pendientes</small><b class="mono">'+cPend+'</b></div><div class="kpi"><small>Facturas por cobrar</small><b class="mono" style="color:var(--am)">'+crc(fPend)+'</b></div><div class="kpi"><small>Facturas pagadas</small><b class="mono" style="color:var(--gr)">'+crc(fPag)+'</b></div></div>'+
  '<div class="dact" style="justify-content:flex-start;margin:8px 0 12px"><button class="btn sm" onclick="abrirF(null,\'Cotización\')">Nueva cotización</button><button class="btn gh sm" onclick="abrirF(null,\'Factura\')">Nueva factura</button></div>'+
  '<div class="pills" id="ftp"></div><input id="fq" style="margin-top:10px" placeholder="Buscar por placa o cliente" oninput="listaF()"><div id="fl"></div>';
  listaF();
@@ -948,16 +975,24 @@ function setIt(i,k,v){
  if(k=='titulo'){var s=SV.filter(function(x){return x.nombre==v})[0];if(s&&!it.detalle&&s.detalle)it.detalle=s.detalle}
  editorF();
 }
+var gfBusy=false;
 async function guardarF(silent){
+ if(gfBusy)return false;
  if(!FE.vehiculo_id){toast('Elige un vehículo.','err');return false}
- var items=FE.items.filter(function(x){return String(x.titulo).trim()});
- var d={vehiculo_id:FE.vehiculo_id,fecha:FE.fecha||hoy(),vence:FE.vence||null,km:FE.km?parseInt(FE.km,10):null,estado:FE.estado,avance:FE.avance,items:items,iva_pct:T.iva,tipo:FE.tipo};
- var r=FE.id?await sbClient.from('facturas').update(d).eq('id',FE.id).select().single():await sbClient.from('facturas').insert(d).select().single();
- if(r.error){fail(r.error);return false}
- FE.id=r.data.id;FE.numero=r.data.numero;FE.cot_numero=r.data.cot_numero;FE.items=items;
- if(!silent)toast('Guardado.');
- editorF();
- return true;
+ gfBusy=true;
+ if(!silent)upst('Guardando…');
+ try{
+  var items=FE.items.filter(function(x){return String(x.titulo).trim()});
+  var d={vehiculo_id:FE.vehiculo_id,fecha:FE.fecha||hoy(),vence:FE.vence||null,km:FE.km?parseInt(FE.km,10):null,estado:FE.estado,avance:FE.avance,items:items,iva_pct:T.iva,tipo:FE.tipo};
+  var r=FE.id?await sbClient.from('facturas').update(d).eq('id',FE.id).select().single():await sbClient.from('facturas').insert(d).select().single();
+  if(r.error){fail(r.error);return false}
+  FE.id=r.data.id;FE.numero=r.data.numero;FE.cot_numero=r.data.cot_numero;FE.items=items;
+  if(!silent)toast('Guardado.');
+  editorF();
+  return true;
+ }finally{
+  gfBusy=false;
+ }
 }
 async function convertirF(){
  if(!confirm('¿Convertir esta cotización en factura? Recibe un número de factura y conserva los repuestos y la mano de obra.'))return;
@@ -1066,18 +1101,33 @@ async function subirAx(inp,itemId){
 async function delAx(i){
  if(!confirm('¿Eliminar este anexo? El cliente ya no lo verá.'))return;
  var a=FE.anexos[i];
- await sbClient.storage.from(BK).remove([a.path]);
- var r=await sbClient.from('anexos').delete().eq('id',a.id);
- if(r.error)return fail(r.error);
- FE.anexos.splice(i,1);editorF();
+ upst('Eliminando anexo…');
+ try{
+  await sbClient.storage.from(BK).remove([a.path]);
+  var r=await sbClient.from('anexos').delete().eq('id',a.id);
+  if(r.error)return fail(r.error);
+  FE.anexos.splice(i,1);
+  toast('Anexo eliminado.');
+ }finally{
+  upst('');
+  editorF();
+ }
 }
 /* Solicitudes de revisión recibidas */
-var SOL=[];
+var SOL=[],solFilt='nuevas';
 async function pCots(){
  var r=await sbClient.from('cotizaciones').select('*').order('created_at',{ascending:false}).limit(100);
  if(r.error)return fail(r.error);
  SOL=r.data;
- $('pn').innerHTML='<h3>Solicitudes de revisión</h3>'+(r.data.map(function(c){
+ $('pn').innerHTML='<h3>Solicitudes de revisión</h3><div class="pills" id="sol-pills" style="margin:10px 0"></div><div id="sol-list"></div>';
+ listaSol();
+}
+function setSolF(f){solFilt=f;listaSol()}
+function listaSol(){
+ var nNuevas=SOL.filter(function(c){return !c.atendida}).length;
+ $('sol-pills').innerHTML=[['nuevas','Nuevas ('+nNuevas+')'],['atendidas','Atendidas'],['todas','Todas']].map(function(x){return '<button class="'+(solFilt==x[0]?'on':'')+'" onclick="setSolF(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
+ var fil=SOL.filter(function(c){return solFilt=='todas'||(solFilt=='nuevas'?!c.atendida:!!c.atendida)});
+ $('sol-list').innerHTML=fil.map(function(c){
   var veh=((c.marca||'')+' '+(c.modelo||'')+' '+(c.anio||'')).trim();
   return '<div class="card" style="margin-top:10px"><div class="row"><b>'+esc(c.nombre)+'</b><span class="chip '+(c.atendida?'ok':'wn')+'">'+(c.atendida?'Atendida':'Nueva')+'</span></div>'+
   '<div class="mut sm">'+esc(c.telefono)+', '+fd(ymd(new Date(c.created_at)))+'</div>'+
@@ -1086,7 +1136,7 @@ async function pCots(){
   (c.mensaje?'<div class="sm" style="margin-top:4px">'+esc(c.mensaje)+'</div>':'')+
   (c.fecha_pref?'<div class="sm mut" style="margin-top:4px">Día preferido: '+fd(c.fecha_pref)+'</div>':'')+
   '<div class="dact" style="justify-content:flex-start"><button class="btn wa sm" onclick="waCot(\''+esc(c.telefono)+'\',\''+esc(c.nombre)+'\')">WhatsApp</button> <button class="btn sm" onclick="solCot(\''+c.id+'\')">Crear cotización</button> <button class="btn gh sm" onclick="cotAt(\''+c.id+'\','+(!c.atendida)+')">'+(c.atendida?'Marcar nueva':'Marcar atendida')+'</button> <button class="btn rd sm" onclick="cotDel(\''+c.id+'\')">Eliminar</button></div></div>';
- }).join('')||'<p class="mut">Aún no hay solicitudes.</p>');
+ }).join('')||'<p class="mut">No hay solicitudes en esta categoría.</p>';
 }
 function waCot(t,n){var x=tel2wa(t);if(!x){toast('Sin teléfono válido.','err');return}wa('Hola '+n+', le escribimos de '+T.nombre+' sobre su solicitud de revisión. ¿Qué día le queda mejor para traer su vehículo?',x)}
 async function cotAt(id,v){var r=await sbClient.from('cotizaciones').update({atendida:v}).eq('id',id);if(r.error)return fail(r.error);pintaPanel()}
@@ -1109,6 +1159,18 @@ async function solCot(id){
  await abrirF(null,'Cotización',{vehiculo_id:v.id,km:s.km||'',items:(s.items||[]).map(function(x){return {id:uid(),titulo:x.titulo,detalle:'',cant:1,precio:0,clase:'Mano de obra'}})});
 }
 /* Registro de cambios de aceite */
+function autoAce(dkm,dmes){
+ var k=parseInt($('ae-k').value,10);
+ if(dkm){
+  if(isNaN(k)){toast('Escribe primero el kilometraje actual.','err');$('ae-k').focus();return}
+  $('ae-pk').value=k+dkm;
+ }
+ if(dmes){
+  var f=$('ae-f').value||hoy(),d=new Date(f+'T12:00:00');
+  d.setMonth(d.getMonth()+dmes);
+  $('ae-pf').value=ymd(d);
+ }
+}
 async function pAce(){
  await cargaVH();
  if(!VH.length){$('pn').innerHTML='<div class="card"><h3>Primero registra un vehículo</h3><p class="mut">Para guardar un cambio de aceite necesitas un cliente con su vehículo.</p><button class="btn" onclick="PV=\'clientes\';pintaPanel()">Ir a Clientes</button></div>';return}
@@ -1116,6 +1178,7 @@ async function pAce(){
  if(r.error)return fail(r.error);
  $('pn').innerHTML='<div class="card"><h3>Registrar cambio de aceite</h3><label>Vehículo<select id="ae-v">'+opcVH('')+'</select></label>'+
  '<div class="g3"><label>Fecha<input id="ae-f" type="date" value="'+hoy()+'"></label><label>Km<input id="ae-k" type="number" min="0"></label><label>Aceite usado<input id="ae-t" maxlength="60" placeholder="Ej. 10W-30 sintético"></label><label>Próximo cambio (km)<input id="ae-pk" type="number" min="0"></label><label>Próximo cambio (fecha)<input id="ae-pf" type="date"></label></div>'+
+ '<div class="pills" style="margin-top:10px"><button type="button" onclick="autoAce(5000,0)">+5,000 km</button><button type="button" onclick="autoAce(10000,0)">+10,000 km</button><button type="button" onclick="autoAce(0,6)">+6 meses</button></div>'+
  '<div class="dact"><button class="btn" onclick="guardarAce()">Guardar registro</button></div></div>'+
  '<h3 style="margin-top:16px">Últimos registros</h3>'+(r.data.map(function(a){
   return '<div class="card" style="margin-top:10px"><div class="row"><span><span class="plate sm">'+esc((a.vehiculos||{}).placa||'')+'</span> '+fd(a.fecha)+'</span><button class="x" onclick="delAce(\''+a.id+'\')">×</button></div><div class="mut sm">'+(a.km?a.km+' km, ':'')+esc(a.tipo||'')+(a.prox_km?', próximo a los '+a.prox_km+' km':'')+(a.prox_fecha?', próximo el '+fd(a.prox_fecha):'')+'</div></div>';
@@ -1306,9 +1369,13 @@ async function arrancar(){
    sbClient=window.supabase.createClient(SB_URL,SB_KEY);
    var s=await sbClient.auth.getSession();
    ses=s.data.session;
+   sbClient.auth.onAuthStateChange(function(_ev,ns){
+    ses=ns;sesUI();
+    if(!ses&&tab=='admin')switchTab('portal');
+   });
   }
  }
-  sesUI();
+ sesUI();
  $('ft-y').textContent=new Date().getFullYear();calcAceite();
  await cargarServicios();
  pintaServ();
