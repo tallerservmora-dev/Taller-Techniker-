@@ -218,6 +218,28 @@ nav button{min-height:48px;scroll-snap-align:center}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #34D399;outline-offset:2px}
 .hero2.compact h2,.hero2.compact>p,.hero2.compact [class*=chip]{display:none}
 .hero2.compact{padding-top:14px;padding-bottom:14px}
+/* ===== Botón flotante WhatsApp, ubicación Waze y redes sociales ===== */
+.wa-float{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 18px;border-radius:99px;background:#25D366;color:#052010;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 28px rgba(37,211,102,.38),0 2px 8px rgba(0,0,0,.55);transition:transform .15s ease,box-shadow .15s ease}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(37,211,102,.48),0 4px 12px rgba(0,0,0,.65)}
+.wa-float svg{width:22px;height:22px;flex:none}
+.ft{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.ft-info{display:flex;flex-direction:column;gap:4px}
+.waze-link{display:inline-flex;align-items:center;gap:6px;color:#6EE7B7!important;text-decoration:none!important;font-weight:600;min-height:36px!important}
+.waze-link:hover{text-decoration:underline!important}
+.ftl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 13px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--tx)!important;text-decoration:none!important;font-weight:600;font-size:13px}
+.soc-btn:hover{border-color:var(--em);color:var(--em2)!important}
+.soc-btn svg{width:16px;height:16px;flex:none}
+@media(max-width:440px){.wa-float span{display:none}.wa-float{width:56px;height:56px;padding:0;justify-content:center}}
+/* ===== Botón profesional Acceso Taller con logo ===== */
+.taller-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 15px 6px 7px;border-radius:14px;background:linear-gradient(135deg,#151E2D,#0F1623);border:1px solid rgba(59,130,246,.38);color:var(--tx)!important;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.taller-btn:hover{border-color:var(--em);transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,185,129,.22)}
+.taller-btn img{width:34px;height:34px;border-radius:9px;background:#000;border:1px solid rgba(255,255,255,.14);object-fit:contain;flex:none}
+.taller-btn .tb-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.taller-btn .tb-txt b{font-size:13px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:5px}
+.taller-btn .tb-txt small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--em);text-transform:uppercase}
+
+
 </style>
 </head>
 <body>
@@ -227,7 +249,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   <img class="logo" src="https://res.cloudinary.com/dywyhhzx1/image/upload/w_300,q_auto/v1796510545/IMG-20261201-WA0197_2_gc2kcc.jpg" crossorigin="anonymous" alt="Logo del taller" onclick="switchTab('portal')" onerror="logoErr(this)">
   <div class="bt">
    <button class="bn" onclick="switchTab('portal')"><b>Servicio Automotriz <i>Bryan Mora</i></b></button>
-   <div class="bs"><small>TECHNIKER EV+</small><a class="wapill" href="https://wa.me/50670082741" target="_blank" rel="noopener">WhatsApp 7008-2741</a></div>
+   <div class="bs"><small>TECHNIKER EV+</small></div>
   </div>
  </div>
  <div class="acts">
@@ -339,9 +361,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </section>
 </main>
 <footer class="ft">
- <span>© <span id="ft-y">2026</span> Servicio Automotriz Bryan Mora</span>
- <span class="ftl"><a href="https://wa.me/50670082741" target="_blank" rel="noopener">WhatsApp</a><button class="lnk" id="b-login" onclick="abrirLogin()">Acceso taller</button></span>
+ <div class="ft-info">
+  <span>© <span id="ft-y">2026</span> Servicio Automotriz Bryan Mora</span>
+  <a class="waze-link" href="https://waze.com/ul?q=Escazu%2C%20Barrio%20Corazon%20de%20Jesus%2C%20Servicio%20Automotriz%20Bryan%20Mora&navigate=yes" target="_blank" rel="noopener" aria-label="Abrir dirección en Waze">
+   <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C7.03 2 3 5.8 3 10.5c0 2.75 1.38 5.2 3.55 6.76-.16.86-.53 1.78-1.08 2.47-.22.28-.02.7.34.7 1.77 0 3.4-.63 4.65-1.57.5.09 1.02.14 1.54.14 4.97 0 9-3.8 9-8.5S16.97 2 12 2zm-3 7.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm6 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm-6.2 4.35c.75.95 1.92 1.55 3.2 1.55s2.45-.6 3.2-1.55a.65.65 0 0 1 1.02.81C15.23 15.92 13.71 16.7 12 16.7s-3.23-.78-4.22-2.04a.65.65 0 0 1 1.02-.81z"/></svg>
+   <span>Escazú, Barrio Corazón de Jesús · Abrir en Waze</span>
+  </a>
+ </div>
+ <div class="ftl">
+  <a class="soc-btn" href="https://www.facebook.com/search/top?q=Servicio%20Automotriz%20Bryan%20Mora" target="_blank" rel="noopener" aria-label="Facebook">
+   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+   <span>Facebook</span>
+  </a>
+  <a class="soc-btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+   <span>Instagram</span>
+  </a>
+  <button type="button" class="taller-btn" id="b-login" onclick="abrirLogin()" aria-label="Acceso taller">
+   <img src="https://res.cloudinary.com/dywyhhzx1/image/upload/w_300,q_auto/v1796510545/IMG-20261201-WA0197_2_gc2kcc.jpg" crossorigin="anonymous" alt="" onerror="logoErr(this)">
+   <span class="tb-txt"><b>Acceso taller</b><small>Techniker EV+</small></span>
+  </button>
+ </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/50689902705?text=Hola%2C%20les%20escribo%20desde%20el%20portal%20de%20Servicio%20Automotriz%20Bryan%20Mora." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp al +506 8990 2705">
+ <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+ <span>WhatsApp</span>
+</a>
 
 <dialog id="dlg"><div id="dtoasts"></div><div id="dlgb"></div></dialog>
 <div id="pr"></div>
@@ -367,7 +413,7 @@ function pwaSetup(){
  var a=document.createElement('link');a.rel='apple-touch-icon';a.href=ICON192;document.head.appendChild(a);
  var f=document.createElement('link');f.rel='icon';f.href=ICON192;document.head.appendChild(f);
 }
-var T={nombre:'Servicio Automotriz Bryan Mora',wa:'50670082741',iva:0};
+var T={nombre:'Servicio Automotriz Bryan Mora',wa:'50689902705',iva:0};
 var BK='taller-anexos';
 var SERV0=[
  ['Cambio de aceite de motor','mantenimiento','Aceite y filtro de motor'],
@@ -466,7 +512,7 @@ function sesUI(){
 }
 function abrirLogin(){
  if(!sbClient){toast('El acceso del taller no está disponible por el momento.','err');return}
- modal('<h3>Acceso taller</h3><label>Correo<input id="lg-e" type="email" autocomplete="username"></label><label>Contraseña<input id="lg-p" type="password" autocomplete="current-password"></label><p id="lg-err" class="err"></p><div class="dact"><button class="btn gh" onclick="cerrar()">Cancelar</button><button class="btn" onclick="login()">Entrar</button></div>');
+ modal('<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="'+LOGOS[0]+'" crossorigin="anonymous" alt="" onerror="logoErr(this)" style="width:44px;height:44px;border-radius:12px;background:#000;border:1px solid var(--bd);object-fit:contain"><div><h3 style="margin:0">Acceso taller</h3><span class="mut sm">Servicio Automotriz Bryan Mora</span></div></div><label>Correo<input id="lg-e" type="email" autocomplete="username"></label><label>Contraseña<input id="lg-p" type="password" autocomplete="current-password"></label><p id="lg-err" class="err"></p><div class="dact"><button class="btn gh" onclick="cerrar()">Cancelar</button><button class="btn" onclick="login()">Entrar</button></div>');
 }
 async function login(){
  var r=await sbClient.auth.signInWithPassword({email:$('lg-e').value.trim(),password:$('lg-p').value});
@@ -722,7 +768,7 @@ function pdfDoc(o){
   tx=M+w+12;
  }
  pt(tx,y+18,T.nombre,16,1);
- pt(tx,y+34,'WhatsApp +506 7008-2741',10,0,0.35);
+ pt(tx,y+34,'WhatsApp +506 8990-2705',10,0,0.35);
  y+=62;ln(y);y+=24;
  pt(M,y,o.titulo,14,1);y+=20;
  o.meta.forEach(function(m){pt(M,y,m,10,0);y+=14});
